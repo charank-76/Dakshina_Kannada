@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Events & Festivals</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f9fbff;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e90ff, #00bcd4);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      margin: 0 12px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffe082;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      color: #e65100;
+    }
+
+    .card p {
+      margin: 6px 0;
+      line-height: 1.4;
+    }
+
+    .card button {
+      margin-top: 12px;
+      padding: 10px 16px;
+      border: none;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #ff9800, #ff7043);
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, background 0.3s;
+    }
+
+    .card button:hover {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #f57c00, #f4511e);
+    }
+
+    footer {
+      background: #263238;
+      color: #eee;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .about {
+      max-width: 800px;
+      margin: 40px auto;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .about h5 {
+      font-size: 1.5rem;
+      color: #0288d1;
+    }
+
+    .about p {
+      margin: 10px 0;
+    }
+
+    .about b, .about strong {
+      color: #0288d1;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Events & Festivals</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+</header>
+
+<div class="container" id="events"></div>
+
+
+<footer>
+  <p>© 2025 Dakshina Kannada Tourism. All rights reserved.</p>
+</footer>
+
+<script>
+fetch("http://localhost:3000/events")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("events");
+    data.forEach(event => {
+      container.innerHTML += `
+        <div class="card">
+          <h3>${event.name}</h3>
+          <p>${event.description}</p>
+          <p><strong>Date:</strong> ${event.date}</p>
+          <p><strong>Location:</strong> ${event.location}</p>
+          <a href="booking.html"><button>Register</button></a>
+        </div>
+      `;
+    });
+  });
+</script>
+</body>
+</html>

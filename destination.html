@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Destinations</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f4f9ff;
+      color: #333;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e90ff, #00bcd4);
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+
+    nav {
+      margin-top: 15px;
+    }
+
+    nav a {
+      margin: 0 12px;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #ffe082;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 40px auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      padding: 0 20px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card h3 {
+      margin: 15px;
+      color: #0288d1;
+    }
+
+    .card p {
+      margin: 0 15px 20px;
+      line-height: 1.4;
+    }
+
+    footer {
+      background: #263238;
+      color: #eee;
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+    }
+
+    .about {
+      max-width: 800px;
+      margin: 40px auto;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .about h5 {
+      font-size: 1.5rem;
+      color: #0288d1;
+    }
+
+    .about p {
+      margin: 10px 0;
+    }
+
+    .about b, .about strong {
+      color: #0288d1;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Destinations</h1>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="destinations.html">Destinations</a>
+    <a href="hotels.html">Hotels</a>
+    <a href="events.html">Events</a>
+    <a href="booking.html">Booking</a>
+  </nav>
+</header>
+
+<div class="container" id="destinations"></div>
+
+
+
+<footer>
+  <p>© 2025 Dakshina Kannada Tourism. All rights reserved.</p>
+</footer>
+
+<script>
+fetch("http://localhost:3000/destinations")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("destinations");
+    data.forEach(dest => {
+      container.innerHTML += `
+        <div class="card">
+          <img src="${dest.image}" alt="${dest.name}">
+          <h3>${dest.name}</h3>
+          <p>${dest.description}</p>
+        </div>
+      `;
+    });
+  });
+</script>
+</body>
+</html>
